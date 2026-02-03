@@ -1,0 +1,141 @@
+1 Install a Linux VM / Use Windows Security
+
+Option A: Linux (Recommended)
+
+Install Ubuntu on VirtualBox
+
+Create:
+
+Standard user (daily work)
+
+Admin user (sudo access)
+
+Option B: Windows
+
+Use Windows Security → Device Security
+
+Enable:
+
+BitLocker
+
+Secure Boot
+
+Core Isolation
+
+ Goal: Isolated, testable environment
+
+2️ User Accounts, Permissions & Access Control
+
+Linux follows DAC (Discretionary Access Control)
+
+Users belong to groups
+
+Commands:
+whoami
+id
+groups
+cat /etc/passwd
+
+
+Principle used: Least Privilege
+
+3 File Permissions (chmod, chown, ls -l)
+Check permissions:
+ls -l file.txt
+
+Permission format:
+-rwx r-x r--
+ owner group others
+
+Change permissions:
+chmod 644 file.txt
+chmod 700 script.sh
+
+Change ownership:
+
+chown user:group file.txt
+
+Prevents unauthorized file access
+
+4 Administrator vs Standard User
+
+| Feature              | Standard User | Admin (sudo) |
+| -------------------- | ------------- | ------------ |
+| Install software     | no            | yes           |
+| Modify system files  | no             | yes            |
+| Run security configs | no             | yes            |
+
+Linux admin access:
+
+sudo command
+Reduces privilege escalation risk
+
+5 Enable Firewall (UFW / Windows Firewall)
+
+Linux (UFW):
+
+sudo ufw enable
+sudo ufw status
+sudo ufw allow ssh
+sudo ufw deny 23
+
+Windows:
+
+Windows Defender Firewall → Turn ON
+
+Block unused inbound rules
+
+Controls network attack surface
+
+6️ Identify Running Processes & Services
+Linux:
+ps aux
+top
+systemctl list-units --type=service
+
+Windows:
+
+Task Manager → Services
+
+services.msc
+
+ Detects suspicious or unnecessary activity
+
+7️ Disable Unnecessary Services
+
+Linux:
+sudo systemctl stop apache2
+sudo systemctl disable apache2
+
+Check open ports:
+
+ss -tuln
+
+Windows:
+
+Disable unused services (FTP, Remote Registry, etc.)
+
+Fewer services = lower attack surface
+
+8️ OS Hardening Best Practices (Documentation)
+
+Key Practices:
+
+Apply regular updates & patches
+
+Disable unused ports/services
+
+Enforce strong passwords
+
+Enable firewall & logging
+
+Use standard user for daily work
+
+Apply least privilege
+
+Monitor logs:
+
+/var/log/auth.log
+
+
+Permissions decide who can access what
